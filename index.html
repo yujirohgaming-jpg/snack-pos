@@ -224,53 +224,43 @@
     .sheet-total-footer { border-top: 2px solid var(--border); padding-top: 10px; margin-top: 8px; }
     .sheet-total-row { display: flex; justify-content: space-between; font-size: 19px; font-weight: 900; }
     .sheet-change-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: #c8102e; margin-top: 4px; }
-    /* ==================== PART 07: DRAWERS, QUEUE & ACCORDIONS ==================== */
-    .card-box { background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); border: 1px solid var(--border); color: var(--text); }
-    .card-box h3 { margin: 0 0 10px; font-size: 15px; font-weight: 800; }
-    .report-accordion-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px; font-weight: 800; color: var(--text); cursor: pointer; margin-bottom: 10px; text-align: left; }
-    .report-accordion-btn.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0; }
-    .report-accordion-body { display: none; background: var(--card); border: 1.5px solid var(--border); border-top: none; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-    .report-accordion-body.open { display: block; }
-    .order-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; gap: 8px; }
-    .order-item-info { flex: 1; line-height: 1.3; }
-    .order-qty-tag { color: #2563eb; font-weight: 900; margin-right: 4px; }
-    .order-item-right { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .cart-step-btn { width: 28px; height: 28px; border-radius: 8px; border: none; font-size: 16px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .cart-step-minus { background: #fee2e2; color: #dc2626; }
-    .cart-step-plus { background: #dcfce7; color: #16a34a; }
-    .restock-item { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 14px; font-weight: 600; }
-    .restock-qty { font-weight: 800; color: #2563eb; background: #eff6ff; padding: 2px 9px; border-radius: 8px; }
-    .btn { flex: 1; padding: 13px; border: none; border-radius: 14px; font-size: 14px; font-weight: 800; color: white; cursor: pointer; transition: all 0.15s ease; }
-    .btn:disabled, button:disabled { background: #94a3b8 !important; color: #e2e8f0 !important; opacity: 0.65; cursor: not-allowed; box-shadow: none !important; }
-    .btn-reset { background: var(--danger); width: 100%; margin-top: 10px; font-size: 14px; padding: 13px; }
-    .btn-copy { background: #2563eb; width: 100%; margin-top: 6px; font-size: 14px; padding: 13px; }
-    .full-screen-drawer { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 45; flex-direction: column; overscroll-behavior: contain; }
+    /* ==================== PART 07: STACKED SHEET DRAWERS & HUB CARDS ==================== */
+    .full-screen-drawer { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); color: var(--text); z-index: 45; flex-direction: column; overflow: hidden; overscroll-behavior: contain; }
     .full-screen-drawer.open { display: flex; }
-    #todaysLogScreen, #soldTodayScreen, #pastDetailScreen { z-index: 48; }
-    .full-screen-drawer.hub-theme { background: #cbd5e1; }
-    body.theme-dark .full-screen-drawer.hub-theme { background: #020617; }
-    .hub-theme .drawer-header { background: #1e1b4b; border-bottom: 2px solid #4338ca; }
-    .hub-section-divider { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; color: #312e81; margin: 16px 4px 10px; display: flex; align-items: center; gap: 6px; }
-    body.theme-dark .hub-section-divider { color: #a5b4fc; }
-    .earnings-hero-card { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: white; border-radius: 18px; padding: 18px 16px; margin-bottom: 12px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); border: 1.5px solid #4338ca; text-align: center; }
-    .earnings-hero-top { font-size: 11px; text-transform: uppercase; color: #a5b4fc; letter-spacing: 0.9px; font-weight: 800; }
-    .earnings-hero-amt { font-size: 36px; font-weight: 900; color: #4ade80; margin: 6px 0 4px; }
-    .earnings-hero-sub { font-size: 13px; color: #e2e8f0; font-weight: 700; }
-    .cart-note-input { flex: 1; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; font-weight: 700; background: var(--bg); color: var(--text); min-width: 0; }
-    .cart-note-input::placeholder { color: #94a3b8; font-weight: 600; }
-    .drawer-header { background: #0f172a; color: white; padding: calc(14px + env(safe-area-inset-top)) 16px 14px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-    .drawer-header h2 { margin: 0; font-size: 18px; font-weight: 800; }
-    .btn-close-drawer { background: #334155; color: white; border: none; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .btn-clear-top { background: #dc2626; color: white; border: none; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .drawer-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; padding-bottom: 40px; }
-    .drawer-footer { background: var(--card); padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 12px rgba(0,0,0,0.08); display: flex; gap: 8px; flex-shrink: 0; }
-    .queue-card { background: #ffffff; border: 2px solid #f59e0b; border-radius: 14px; padding: 12px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.06); color: #0f172a; }
-    .queue-card.completed { background: #e2e8f0; border-color: #cbd5e1; opacity: 0.65; }
-    .queue-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 900; font-size: 14px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
-    .queue-bullet-list { list-style: none; padding: 0; margin: 0 0 10px; }
-    .queue-bullet-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 14px; font-weight: 800; color: #1e293b; cursor: pointer; margin-bottom: 4px; background: #f8fafc; }
-    .queue-bullet-item.prepped { text-decoration: line-through; color: #94a3b8; background: #f1f5f9; }
-    .btn-mark-done { width: 100%; background: #16a34a; color: white; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    #todaysLogScreen, #soldTodayScreen, #salesHistoryScreen, #pastDetailScreen {
+      top: calc(18px + env(safe-area-inset-top));
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.35), 0 0 0 100vmax rgba(0, 0, 0, 0.42);
+      animation: drawerSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #pastDetailScreen { top: calc(34px + env(safe-area-inset-top)); }
+    @keyframes drawerSlideUp { from { transform: translateY(28px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .drawer-header { background: var(--card); color: var(--text); padding: calc(12px + env(safe-area-inset-top)) 14px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    #todaysLogScreen .drawer-header, #soldTodayScreen .drawer-header, #salesHistoryScreen .drawer-header, #pastDetailScreen .drawer-header { padding-top: 14px; }
+    .drawer-header h2 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.2; }
+    .drawer-crumb { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .btn-close-drawer { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .drawer-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 12px 14px 30px; }
+    .drawer-footer { background: var(--card); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); flex-shrink: 0; }
+    .hub-theme .drawer-header { background: #1c1917; color: #ffffff; border-bottom: none; }
+    .hub-theme .btn-close-drawer { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.25); }
+    .earnings-hero-card { background: linear-gradient(135deg, #064e3b 0%, #15803d 100%); color: white; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25); }
+    .earnings-hero-top { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #bbf7d0; }
+    .earnings-hero-amt { font-size: 32px; font-weight: 900; margin: 4px 0; color: #ffffff; }
+    .earnings-hero-sub { font-size: 12px; font-weight: 700; color: #dcfce7; }
+    .hub-section-divider { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin: 14px 4px 8px; }
+    .card-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 10px; }
+    .card-box h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; }
+    .btn { border: none; border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 800; color: white; cursor: pointer; width: 100%; text-align: center; }
+    .btn-copy { background: #2563eb; margin-top: 8px; }
+    .btn-reset { background: #dc2626; margin-top: 8px; }
+    .btn-clear-top { background: #dc2626; color: white; border: none; border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .report-accordion-btn { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 8px; text-align: left; }
+    .report-accordion-body { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-top: -4px; margin-bottom: 10px; }
+    .report-accordion-body.open { display: block; }
+    .restock-item { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 14px; font-weight: 700; }
+    .restock-qty { background: #dbeafe; color: #1d4ed8; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; }
     /* ==================== PART 08: MODALS, ADD-ONS & FORMS ==================== */
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); z-index: 60; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-overlay.open { display: flex; }
@@ -413,8 +403,8 @@
       </div>
     </div>
   </div>
-  <!-- ==================== PART 11: QUEUE & LOG DRAWERS ==================== -->
-  <div class="full-screen-drawer" id="queueScreen">
+  <!-- ==================== PART 11: QUEUE, LOG & SALES HISTORY DRAWERS ==================== -->
+  <div class="full-screen-drawer" id="queueScreen" style="z-index: 46;">
     <div class="drawer-header">
       <h2>🍳 Active Order Queue</h2>
       <div style="display:flex; gap:6px;">
@@ -427,9 +417,12 @@
       <div id="queueListContainer"></div>
     </div>
   </div>
-  <div class="full-screen-drawer" id="todaysLogScreen">
+  <div class="full-screen-drawer" id="todaysLogScreen" style="z-index: 48;">
     <div class="drawer-header">
-      <h2>🧾 Today's Sales Log</h2>
+      <div>
+        <h2>🧾 Today's Sales Log</h2>
+        <span class="drawer-crumb">Stall Hub › Today's Sales Log</span>
+      </div>
       <button class="btn-close-drawer" onclick="closeTodaysLogScreen()">← Back</button>
     </div>
     <div class="drawer-body" id="todaysLogDrawerBody">
@@ -439,13 +432,17 @@
       </div>
       <div id="salesLog"></div>
     </div>
-    <div class="drawer-footer">
-      <button class="btn btn-copy" style="margin-top:0;" onclick="copyReport()">📋 Copy Today's Summary</button>
+    <div class="drawer-footer" style="display:flex; gap:8px;">
+      <button class="btn btn-copy" style="margin-top:0; flex:1;" onclick="copyReport()">📋 Copy Report</button>
+      <button class="btn" style="margin-top:0; flex:1; background:#16a34a;" onclick="downloadTodayCsv()">📥 Excel CSV</button>
     </div>
   </div>
-  <div class="full-screen-drawer" id="soldTodayScreen">
+  <div class="full-screen-drawer" id="soldTodayScreen" style="z-index: 48;">
     <div class="drawer-header">
-      <h2>📦 Sold Today</h2>
+      <div>
+        <h2>📦 Sold Today</h2>
+        <span class="drawer-crumb">Stall Hub › Sold Today</span>
+      </div>
       <button class="btn-close-drawer" onclick="closeSoldTodayScreen()">← Back</button>
     </div>
     <div class="drawer-body" id="soldTodayDrawerBody">
@@ -455,14 +452,40 @@
       </div>
     </div>
   </div>
-  <div class="full-screen-drawer" id="pastDetailScreen">
+  <div class="full-screen-drawer" id="salesHistoryScreen" style="z-index: 48;">
+    <div class="drawer-header">
+      <div>
+        <h2>📅 Sales History</h2>
+        <span class="drawer-crumb">Stall Hub › Sales History</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-clear-top" onclick="askClearPastHistory()">Clear All</button>
+        <button class="btn-close-drawer" onclick="closeSalesHistoryScreen()">← Back</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="salesHistoryBody">
+      <div id="historyYearTabs" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none;"></div>
+      <div id="historyMonthTabs" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:8px; scrollbar-width:none;"></div>
+      <div class="card-box" style="text-align:center; background:#0f172a; color:white; margin-bottom:12px;">
+        <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; letter-spacing:1px;" id="historyMonthHeroTitle">Month Total (0 orders)</div>
+        <div style="font-size:30px; font-weight:900; color:#4ade80; margin-top:4px;" id="historyMonthHeroTotal">₱0.00</div>
+      </div>
+      <div id="pastHistoryContainer"></div>
+    </div>
+    <div class="drawer-footer" style="display:flex; gap:8px;">
+      <button class="btn btn-copy" style="margin-top:0; flex:1;" onclick="copySelectedMonthSummary()">📋 Copy Period</button>
+      <button class="btn" style="margin-top:0; flex:1; background:#16a34a;" onclick="downloadSelectedMonthCsv()">📥 Excel CSV</button>
+    </div>
+  </div>
+  <div class="full-screen-drawer" id="pastDetailScreen" style="z-index: 50;">
     <div class="drawer-header">
       <h2 id="pastDetailHeaderTitle">📅 Saved Report</h2>
       <button class="btn-close-drawer" onclick="closePastDetailScreen()">← Back</button>
     </div>
     <div class="drawer-body" id="pastDetailBody"></div>
-    <div class="drawer-footer">
-      <button class="btn btn-copy" style="margin-top:0;" id="pastDetailCopyBtn">📋 Copy This Report</button>
+    <div class="drawer-footer" style="display:flex; gap:8px;">
+      <button class="btn btn-copy" style="margin-top:0; flex:1;" id="pastDetailCopyBtn">📋 Copy Report</button>
+      <button class="btn" style="margin-top:0; flex:1; background:#16a34a;" id="pastDetailCsvBtn">📥 Excel CSV</button>
     </div>
   </div>
   <!-- ==================== PART 12: UNIFIED STALL HUB & SETTINGS DRAWER ==================== -->
@@ -489,14 +512,10 @@
         <span>▶</span>
       </button>
 
-      <button class="report-accordion-btn" id="historyAccBtn" onclick="toggleHubAccordion('history')">
-        <span id="historyBtnLabel">📅 Past 7 Days History (0 • ₱0.00)</span>
-        <span id="historyArrow">▼</span>
+      <button class="report-accordion-btn" onclick="openSalesHistoryScreen()">
+        <span id="historyBtnLabel">📅 Sales History (0 • ₱0.00)</span>
+        <span>▶</span>
       </button>
-      <div class="report-accordion-body" id="historyAccBody">
-        <div id="pastHistoryContainer"></div>
-        <button class="btn btn-reset" style="margin-top:8px;" onclick="askClearAllHistory()">Clear All History</button>
-      </div>
 
       <button class="btn btn-reset" style="margin-top:2px; margin-bottom:14px;" onclick="askResetDay()">Save & Start New Shift (Reset Today)</button>
 
@@ -934,7 +953,7 @@
       document.getElementById('cardSizeLarge').classList.toggle('active', appSettings.cardSize === 'large');
       const tallBtn = document.getElementById('cardSizeTall');
       if (tallBtn) tallBtn.classList.toggle('active', appSettings.cardSize === 'tall');
-    // ==================== PART 19B: SETTINGS SETTERS & ROLLOVER ====================
+    // ==================== PART 19B: SETTINGS SETTERS & UNLIMITED HISTORY ====================
       document.body.classList.toggle('menu-text-only', appSettings.menuView === 'text');
       document.getElementById('menuViewPhotoBtn').classList.toggle('active', appSettings.menuView === 'photo');
       document.getElementById('menuViewTextBtn').classList.toggle('active', appSettings.menuView === 'text');
@@ -1013,12 +1032,10 @@
         sortedItems: sortedItems,
         sales: JSON.parse(JSON.stringify(salesList))
       });
-      pruneOldHistory();
+      localStorage.setItem('miniPosPastHistoryPH', JSON.stringify(pastHistory));
     }
 
     function pruneOldHistory() {
-      const cutoff = Date.now() - (8 * 24 * 60 * 60 * 1000);
-      pastHistory = pastHistory.filter(entry => parseDateKeyLocal(entry.dateKey).getTime() >= cutoff);
       localStorage.setItem('miniPosPastHistoryPH', JSON.stringify(pastHistory));
     }
 
@@ -2393,7 +2410,10 @@
         '</div>';
       }).join('');
     }
-    // ==================== PART 30A: HISTORY ACTIONS & DELETE HANDLERS ====================
+    // ==================== PART 30A1: YEAR + MONTH SALES HISTORY GROUPING ====================
+    let selectedHistoryYear = '';
+    let selectedHistoryMonth = '';
+
     function applyTallyLinesClass() {
       const lines = appSettings.tallyLines || 2;
       document.body.classList.remove('tally-lines-1', 'tally-lines-2', 'tally-lines-3');
@@ -2421,6 +2441,317 @@
       return Object.entries(counts).sort((a, b) => b.at(1) - a.at(1));
     }
 
+    function getYearKeyFromDateKey(dateKey) {
+      if (!dateKey || dateKey.length < 4) return 'OTHER';
+      return dateKey.slice(0, 4);
+    }
+
+    function getMonthKeyFromDateKey(dateKey) {
+      if (!dateKey || dateKey.length < 7) return 'OTHER';
+      return dateKey.slice(0, 7);
+    }
+
+    function formatMonthLabel(monthKey) {
+      const parts = (monthKey || '').split('-');
+      if (parts.length < 2) return monthKey;
+      const d = new Date(parseInt(parts.at(0), 10), parseInt(parts.at(1), 10) - 1, 1);
+      return d.toLocaleDateString('en-US', { month: 'long' });
+    }
+
+    function getFilteredHistoryEntries() {
+      let list = pastHistory;
+      if (selectedHistoryYear) {
+        list = list.filter(h => getYearKeyFromDateKey(h.dateKey) === selectedHistoryYear);
+      }
+      if (selectedHistoryMonth) {
+        list = list.filter(h => getMonthKeyFromDateKey(h.dateKey) === selectedHistoryMonth);
+      }
+      return list;
+    }
+
+    function openSalesHistoryScreen() {
+      const years = Array.from(new Set(pastHistory.map(h => getYearKeyFromDateKey(h.dateKey))));
+      if (years.length > 0 && (!selectedHistoryYear || !years.includes(selectedHistoryYear))) {
+        selectedHistoryYear = years.at(0);
+      }
+      const yearItems = selectedHistoryYear ? pastHistory.filter(h => getYearKeyFromDateKey(h.dateKey) === selectedHistoryYear) : pastHistory;
+      const months = Array.from(new Set(yearItems.map(h => getMonthKeyFromDateKey(h.dateKey))));
+      if (months.length > 0 && (!selectedHistoryMonth || !months.includes(selectedHistoryMonth))) {
+        selectedHistoryMonth = months.at(0);
+      }
+      renderSalesHistoryDrawer();
+      const scr = document.getElementById('salesHistoryScreen');
+      if (scr) scr.classList.add('open');
+      resetDrawerScroll('salesHistoryBody');
+    }
+
+    function closeSalesHistoryScreen() {
+      const scr = document.getElementById('salesHistoryScreen');
+      if (scr) scr.classList.remove('open');
+    }
+
+    function selectHistoryYearFilter(yKey) {
+      selectedHistoryYear = yKey;
+      const yearItems = pastHistory.filter(h => getYearKeyFromDateKey(h.dateKey) === yKey);
+      const months = Array.from(new Set(yearItems.map(h => getMonthKeyFromDateKey(h.dateKey))));
+      selectedHistoryMonth = months.length > 0 ? months.at(0) : '';
+      renderSalesHistoryDrawer();
+    }
+
+    function selectHistoryMonthFilter(mKey) {
+      selectedHistoryMonth = mKey;
+      renderSalesHistoryDrawer();
+    }
+
+    function renderSalesHistoryDrawer() {
+      const yearBox = document.getElementById('historyYearTabs');
+      const tabsBox = document.getElementById('historyMonthTabs');
+      const heroTitle = document.getElementById('historyMonthHeroTitle');
+      const heroTotal = document.getElementById('historyMonthHeroTotal');
+      const listBox = document.getElementById('pastHistoryContainer');
+      if (!listBox) return;
+
+      const yearKeys = Array.from(new Set(pastHistory.map(h => getYearKeyFromDateKey(h.dateKey))));
+      if (yearKeys.length > 0 && (!selectedHistoryYear || !yearKeys.includes(selectedHistoryYear))) {
+        selectedHistoryYear = yearKeys.at(0);
+      }
+      if (yearBox) {
+        yearBox.innerHTML = yearKeys.length === 0 ? '' : yearKeys.map(y => {
+          const isAct = selectedHistoryYear === y;
+          const bg = isAct ? 'background:#581c87; color:#ffffff; border-color:#4c1d95;' : 'background:var(--card); color:var(--text); border-color:var(--border);';
+          return '<button type="button" onclick="selectHistoryYearFilter(\'' + y + '\')" style="flex:0 0 auto; padding:6px 13px; border-radius:999px; border:1.5px solid; font-size:12px; font-weight:900; cursor:pointer; ' + bg + '">📆 ' + y + '</button>';
+        }).join('');
+      }
+
+      const yearEntries = selectedHistoryYear ? pastHistory.filter(h => getYearKeyFromDateKey(h.dateKey) === selectedHistoryYear) : pastHistory;
+      const monthKeys = Array.from(new Set(yearEntries.map(h => getMonthKeyFromDateKey(h.dateKey))));
+      if (monthKeys.length > 0 && (!selectedHistoryMonth || !monthKeys.includes(selectedHistoryMonth))) {
+        selectedHistoryMonth = monthKeys.at(0);
+      }
+      if (tabsBox) {
+        tabsBox.innerHTML = monthKeys.length === 0 ? '' : monthKeys.map(k => {
+          const isAct = selectedHistoryMonth === k;
+          const bg = isAct ? 'background:#2563eb; color:#ffffff; border-color:#1d4ed8;' : 'background:var(--card); color:var(--text); border-color:var(--border);';
+          return '<button type="button" onclick="selectHistoryMonthFilter(\'' + k + '\')" style="flex:0 0 auto; padding:7px 14px; border-radius:999px; border:1.5px solid; font-size:12px; font-weight:800; cursor:pointer; ' + bg + '">' + formatMonthLabel(k) + '</button>';
+        }).join('');
+      }
+
+      const filtered = getFilteredHistoryEntries();
+      const mTotal = filtered.reduce((s, h) => s + (h.total || 0), 0);
+      const mOrders = filtered.reduce((s, h) => s + (h.orderCount || (h.sales ? h.sales.length : 0)), 0);
+      const periodHeading = selectedHistoryMonth
+        ? (formatMonthLabel(selectedHistoryMonth) + ' ' + selectedHistoryYear).trim()
+        : 'No Saved Reports';
+      if (heroTitle) heroTitle.innerText = periodHeading + ' (' + mOrders + ' orders)';
+      if (heroTotal) heroTotal.innerText = '₱' + mTotal.toFixed(2);
+
+      listBox.innerHTML = filtered.length === 0
+        ? '<div style="color:#9ca3af; font-size:14px; text-align:center; padding:18px 0;">No saved reports yet.</div>'
+        : filtered.map(h => {
+            const realIdx = pastHistory.indexOf(h);
+            return '<div class="history-card" onclick="openPastDetailScreen(' + realIdx + ')">' +
+              '<div class="history-head">' +
+                '<span>' + h.label + '</span>' +
+                '<span>₱' + (h.total || 0).toFixed(2) + ' <button class="del-sale-btn" onclick="askDeletePastHistoryEntry(event, ' + realIdx + ')">×</button></span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+    }
+    // ==================== PART 30A2: MULTI-TAB STYLED EXCEL (.XLS) BUILDER ====================
+    function xmlEscape(val) {
+      return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function sanitizeSheetName(rawName, usedSet) {
+      let clean = String(rawName || 'Day').replace(/[\\\/\?\*\[\]:]/g, '-').trim().slice(0, 26) || 'Sheet';
+      let finalName = clean;
+      let counter = 2;
+      while (usedSet.has(finalName.toLowerCase())) {
+        finalName = clean.slice(0, 23) + ' (' + counter + ')';
+        counter++;
+      }
+      usedSet.add(finalName.toLowerCase());
+      return finalName;
+    }
+
+    function buildExcelWorksheetXml(sheetName, colWidths, rowsXml) {
+      const cols = colWidths.map(w => '<Column ss:AutoFitWidth="0" ss:Width="' + w + '"/>').join('');
+      return '<Worksheet ss:Name="' + xmlEscape(sheetName) + '"><Table>' + cols + rowsXml + '</Table></Worksheet>';
+    }
+
+    function xmlRow(cellsHtml, height) {
+      return '<Row' + (height ? ' ss:Height="' + height + '"' : '') + '>' + cellsHtml + '</Row>';
+    }
+
+    function xmlCell(val, styleId, isNumber) {
+      const type = isNumber ? 'Number' : 'String';
+      return '<Cell' + (styleId ? ' ss:StyleID="' + styleId + '"' : '') + '><Data ss:Type="' + type + '">' + xmlEscape(val) + '</Data></Cell>';
+    }
+
+    function buildDaySheetRowsXml(stallTitle, dayTitle, salesList) {
+      const total = salesList.reduce((sum, s) => sum + s.total, 0);
+      const sortedItems = getRestockCounts(salesList);
+      let r = '';
+      r += xmlRow(xmlCell(stallTitle + ' — ' + dayTitle, 'Title', false), 26);
+      r += xmlRow(xmlCell('Total Orders: ' + salesList.length, 'Meta', false) + xmlCell('Total Earnings: ₱' + total.toFixed(2), 'MetaBold', false), 20);
+      r += xmlRow('', 10);
+
+      r += xmlRow(xmlCell('BEST-SELLING ITEMS', 'Header', false) + xmlCell('QTY SOLD', 'HeaderCenter', false), 22);
+      if (sortedItems.length === 0) {
+        r += xmlRow(xmlCell('No itemized sales', 'Cell', false) + xmlCell(0, 'CellCenter', true), 19);
+      } else {
+        sortedItems.forEach((p, idx) => {
+          const st = idx % 2 === 1 ? 'CellAlt' : 'Cell';
+          const stC = idx % 2 === 1 ? 'CellAltCenter' : 'CellCenter';
+          r += xmlRow(xmlCell(p.at(0), st, false) + xmlCell(p.at(1), stC, true), 19);
+        });
+      }
+
+      r += xmlRow('', 12);
+      r += xmlRow(
+        xmlCell('TIME', 'HeaderCenter', false) +
+        xmlCell('ITEMS ORDERED', 'Header', false) +
+        xmlCell('ORDER TOTAL (₱)', 'HeaderRight', false), 22
+      );
+      salesList.forEach((s, idx) => {
+        const st = idx % 2 === 1 ? 'CellAlt' : 'Cell';
+        const stC = idx % 2 === 1 ? 'CellAltCenter' : 'CellCenter';
+        const stM = idx % 2 === 1 ? 'MoneyAlt' : 'Money';
+        r += xmlRow(
+          xmlCell(s.time, stC, false) +
+          xmlCell(s.summary, st, false) +
+          xmlCell(Number(s.total.toFixed(2)), stM, true), 20
+        );
+      });
+      r += xmlRow(
+        xmlCell('GRAND TOTAL', 'TotalRow', false) +
+        xmlCell(salesList.length + ' Orders', 'TotalRow', false) +
+        xmlCell(Number(total.toFixed(2)), 'TotalMoney', true), 22
+      );
+      return r;
+    }
+
+    function triggerExcelWorkbookDownload(filename, worksheetsXml) {
+      const workbookXml =
+        '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<?mso-application progid="Excel.Sheet"?>' +
+        '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
+        'xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+        'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
+        'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+        '<Styles>' +
+          '<Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="Calibri" ss:Size="11" ss:Color="#1C1917"/></Style>' +
+          '<Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#4C1D95"/></Style>' +
+          '<Style ss:ID="Meta"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#57534E"/></Style>' +
+          '<Style ss:ID="MetaBold"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#15803D"/></Style>' +
+          '<Style ss:ID="Header"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#581C87" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="HeaderCenter"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#581C87" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="HeaderRight"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#581C87" ss:Pattern="Solid"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="Cell"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style>' +
+          '<Style ss:ID="CellCenter"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="CellAlt"><Interior ss:Color="#FAF5FF" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style>' +
+          '<Style ss:ID="CellAltCenter"><Interior ss:Color="#FAF5FF" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="Money"><NumberFormat ss:Format="&quot;₱&quot;#,##0.00"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="MoneyAlt"><Interior ss:Color="#FAF5FF" ss:Pattern="Solid"/><NumberFormat ss:Format="&quot;₱&quot;#,##0.00"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E7E5E4"/></Borders><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="TotalRow"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#14532D"/><Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="TotalRowCenter"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#14532D"/><Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>' +
+          '<Style ss:ID="TotalMoney"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#14532D"/><Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/><NumberFormat ss:Format="&quot;₱&quot;#,##0.00"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>' +
+        '</Styles>' +
+        worksheetsXml +
+        '</Workbook>';
+
+      const blob = new Blob(['\uFEFF' + workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('✓ Excel Workbook Downloaded!');
+    }
+    // ==================== PART 30A3: EXCEL DOWNLOAD TRIGGERS & HISTORY DELETE ====================
+    function downloadTodayCsv() {
+      if (!salesHistory || salesHistory.length === 0) return showToast('No sales today yet');
+      const stallTitle = appSettings.stallName || 'Gonzales Snack Bar';
+      const dLabel = formatDisplayDate(savedDayKey);
+      const used = new Set();
+      const sheetName = sanitizeSheetName(dLabel, used);
+      const ws = buildExcelWorksheetXml(sheetName, new Array(135, 340, 145), buildDaySheetRowsXml(stallTitle, dLabel, salesHistory));
+      triggerExcelWorkbookDownload('Gonzales-Sales-' + savedDayKey + '.xls', ws);
+    }
+
+    function downloadPastDayCsv(idx) {
+      const entry = pastHistory.at(idx);
+      if (!entry) return;
+      const stallTitle = appSettings.stallName || 'Gonzales Snack Bar';
+      const used = new Set();
+      const sheetName = sanitizeSheetName(entry.label, used);
+      const ws = buildExcelWorksheetXml(sheetName, new Array(135, 340, 145), buildDaySheetRowsXml(stallTitle, entry.label, entry.sales || new Array()));
+      triggerExcelWorkbookDownload('Gonzales-Sales-' + (entry.dateKey || 'Report') + '.xls', ws);
+    }
+
+    function downloadSelectedMonthCsv() {
+      const filtered = getFilteredHistoryEntries();
+      if (filtered.length === 0) return showToast('No reports in this month');
+      const stallTitle = appSettings.stallName || 'Gonzales Snack Bar';
+      const monthTitle = formatMonthLabel(selectedHistoryMonth);
+      const usedNames = new Set();
+
+      const allSales = new Array();
+      filtered.forEach(h => (h.sales || new Array()).forEach(s => allSales.push(s)));
+      const grandTotal = filtered.reduce((sum, h) => sum + (h.total || 0), 0);
+      const monthBestSellers = getRestockCounts(allSales);
+
+      let sumRows = '';
+      sumRows += xmlRow(xmlCell(stallTitle + ' — ' + monthTitle + ' Overview', 'Title', false), 26);
+      sumRows += xmlRow(xmlCell('Saved Days: ' + filtered.length, 'Meta', false) + xmlCell('Total Orders: ' + allSales.length, 'Meta', false) + xmlCell('Month Total: ₱' + grandTotal.toFixed(2), 'MetaBold', false), 20);
+      sumRows += xmlRow('', 10);
+
+      sumRows += xmlRow(xmlCell('DAILY BREAKDOWN', 'Header', false) + xmlCell('ORDERS', 'HeaderCenter', false) + xmlCell('DAILY SALES (₱)', 'HeaderRight', false), 22);
+      filtered.forEach((h, idx) => {
+        const st = idx % 2 === 1 ? 'CellAlt' : 'Cell';
+        const stC = idx % 2 === 1 ? 'CellAltCenter' : 'CellCenter';
+        const stM = idx % 2 === 1 ? 'MoneyAlt' : 'Money';
+        const ordCnt = h.orderCount || (h.sales ? h.sales.length : 0);
+        sumRows += xmlRow(xmlCell(h.label, st, false) + xmlCell(ordCnt, stC, true) + xmlCell(Number((h.total || 0).toFixed(2)), stM, true), 20);
+      });
+      sumRows += xmlRow(xmlCell('MONTH GRAND TOTAL', 'TotalRow', false) + xmlCell(allSales.length, 'TotalRowCenter', true) + xmlCell(Number(grandTotal.toFixed(2)), 'TotalMoney', true), 22);
+
+      sumRows += xmlRow('', 14);
+      sumRows += xmlRow(xmlCell('MONTH BEST-SELLING ITEMS', 'Header', false) + xmlCell('TOTAL QTY SOLD', 'HeaderCenter', false), 22);
+      monthBestSellers.forEach((p, idx) => {
+        const st = idx % 2 === 1 ? 'CellAlt' : 'Cell';
+        const stC = idx % 2 === 1 ? 'CellAltCenter' : 'CellCenter';
+        sumRows += xmlRow(xmlCell(p.at(0), st, false) + xmlCell(p.at(1), stC, true), 19);
+      });
+
+      let allSheetsXml = buildExcelWorksheetXml(sanitizeSheetName(monthTitle + ' Summary', usedNames), new Array(250, 130, 155), sumRows);
+
+      const chronoDays = filtered.slice().reverse();
+      chronoDays.forEach(h => {
+        const tabName = sanitizeSheetName(h.label, usedNames);
+        allSheetsXml += buildExcelWorksheetXml(tabName, new Array(135, 340, 145), buildDaySheetRowsXml(stallTitle, h.label, h.sales || new Array()));
+      });
+
+      const safeFile = monthTitle.replace(/\s+/g, '-');
+      triggerExcelWorkbookDownload('Gonzales-Report-' + safeFile + '.xls', allSheetsXml);
+    }
+
+    function copySelectedMonthSummary() {
+      const filtered = getFilteredHistoryEntries();
+      if (filtered.length === 0) return showToast('No reports in this month');
+      const allSales = new Array();
+      filtered.forEach(h => (h.sales || new Array()).forEach(s => allSales.push(s)));
+      const txt = buildSummaryReportText(formatMonthLabel(selectedHistoryMonth) + ' (' + filtered.length + ' days)', allSales);
+      copyTextSafe(txt, '✓ Month Summary Copied!');
+    }
+
     function askDeleteSale(index) {
       const sale = salesHistory.at(index);
       if (!sale) return;
@@ -2435,7 +2766,7 @@
     function openPastDetailScreen(idx) {
       const entry = pastHistory.at(idx);
       if (!entry) return;
-      document.getElementById('pastDetailHeaderTitle').innerText = '📅 ' + entry.label;
+      document.getElementById('pastDetailHeaderTitle').innerHTML = '📅 ' + entry.label + '<span class="drawer-crumb">Stall Hub › Sales History › Day Report</span>';
       const body = document.getElementById('pastDetailBody');
       const sorted = getRestockCounts(entry.sales || new Array());
       let html =
@@ -2454,6 +2785,8 @@
       body.innerHTML = html;
       const copyBtn = document.getElementById('pastDetailCopyBtn');
       if (copyBtn) copyBtn.onclick = () => copyPastSummary(idx);
+      const csvBtn = document.getElementById('pastDetailCsvBtn');
+      if (csvBtn) csvBtn.onclick = () => downloadPastDayCsv(idx);
       document.getElementById('pastDetailScreen').classList.add('open');
       resetDrawerScroll('pastDetailBody');
     }
@@ -2462,26 +2795,26 @@
       if (event) event.stopPropagation();
       const entry = pastHistory.at(idx);
       if (!entry) return;
-      openConfirmBox('Delete Saved Day?', 'Remove "' + entry.label + '" (₱' + (entry.total || 0).toFixed(2) + ') from 7-Day History?', 'Delete', () => {
+      openConfirmBox('Delete Saved Day?', 'Remove "' + entry.label + '" (₱' + (entry.total || 0).toFixed(2) + ') from Sales History?', 'Delete', () => {
         pastHistory.splice(idx, 1);
         localStorage.setItem('miniPosPastHistoryPH', JSON.stringify(pastHistory));
         renderHistory();
+        renderSalesHistoryDrawer();
         showToast('✓ Report Deleted');
       });
     }
 
     function askClearPastHistory() {
       if (pastHistory.length === 0) return showToast('History is already empty');
-      openConfirmBox('Clear All 7-Day History?', 'Permanently delete all saved past reports?', 'Clear All', () => {
+      openConfirmBox('Clear All Sales History?', 'Permanently delete all saved past reports?', 'Clear All', () => {
         pastHistory = new Array();
         localStorage.setItem('miniPosPastHistoryPH', JSON.stringify(pastHistory));
         renderHistory();
-        showToast('✓ All Past History Cleared');
+        renderSalesHistoryDrawer();
+        showToast('✓ All History Cleared');
       });
     }
     const askClearAllHistory = askClearPastHistory;
-    const clearAllPastHistory = askClearPastHistory;
-    const askClearHistory = askClearPastHistory;
     // ==================== PART 30B: SUMMARY COPY & .JSON FILE BACKUP / IMPORT ====================
     function copyTextSafe(text, successMsg) {
       try {
@@ -2635,7 +2968,6 @@
       const countEl = document.getElementById('orderCount');
       const restockEl = document.getElementById('restockSummary');
       const histBtnLabel = document.getElementById('historyBtnLabel');
-      const histContainer = document.getElementById('pastHistoryContainer');
 
       let dailySum = 0; let html = ''; let tallyHtml = '';
       salesHistory.forEach((sale, index) => {
@@ -2660,19 +2992,9 @@
         ? '<div style="color:#9ca3af; font-size:14px;">No items sold yet today</div>'
         : sortedItems.map(p => '<div class="restock-item"><span>' + p.at(0) + '</span><span class="restock-qty">' + p.at(1) + ' sold</span></div>').join('');
 
-      const sevenDayTotal = pastHistory.reduce((sum, h) => sum + (h.total || 0), 0);
-      histBtnLabel.innerText = '📅 Past 7 Days History (' + pastHistory.length + ' • ₱' + sevenDayTotal.toFixed(2) + ')';
-
-      histContainer.innerHTML = pastHistory.length === 0
-        ? '<div style="color:#9ca3af; font-size:13px;">No past reports saved yet.</div>'
-        : pastHistory.map((h, idx) =>
-            '<div class="history-card" onclick="openPastDetailScreen(' + idx + ')">' +
-              '<div class="history-head">' +
-                '<span>' + h.label + '</span>' +
-                '<span>₱' + h.total.toFixed(2) + ' <button class="del-sale-btn" onclick="askDeletePastHistoryEntry(event, ' + idx + ')">×</button></span>' +
-              '</div>' +
-            '</div>'
-          ).join('');
+      const allHistoryTotal = pastHistory.reduce((sum, h) => sum + (h.total || 0), 0);
+      if (histBtnLabel) histBtnLabel.innerText = '📅 Sales History (' + pastHistory.length + ' • ₱' + allHistoryTotal.toFixed(2) + ')';
+      renderSalesHistoryDrawer();
     }
 
     function copyReport() {
@@ -2688,16 +3010,12 @@
         text += "\n--- ORDER LOG ---\n";
       }
       salesHistory.forEach(s => text += "[" + s.time + "] ₱" + s.total.toFixed(2) + " - " + s.summary + "\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('✓ Summary Copied')).catch(() => openImportModalWithText(text));
-      } else {
-        openImportModalWithText(text);
-      }
+      copyTextSafe(text, '✓ Summary Copied');
     }
 
     function askResetDay() {
       if (salesHistory.length === 0) return showToast("Today's sales are already ₱0.00");
-      openConfirmBox('Save & Reset Shift?', "Save today's sales into 7-Day History and reset today back to ₱0.00?", 'Save & Reset', () => {
+      openConfirmBox('Save & Reset Shift?', "Save today's sales into Sales History and reset today back to ₱0.00?", 'Save & Reset', () => {
         const shiftTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         archiveSalesToPastHistory(salesHistory, savedDayKey, 'Saved at ' + shiftTime);
         salesHistory = new Array();
